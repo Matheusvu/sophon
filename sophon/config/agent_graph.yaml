@@ -1,0 +1,54 @@
+# Sophon Agent Graph Configuration
+# The orchestrator reads this to build execution plans.
+# Keep relationships as DATA, not code.
+
+agents:
+  document_checker:
+    description: "Checks completeness of received documents against required checklist"
+    tools: [read_file, classify_document]
+    phase: intake
+    feeds_into: []
+
+  financial_extraction:
+    description: "Extracts financial statements from PDF into BTG Excel model"
+    tools: [parse_financial_pdf, save_to_excel]
+    phase: analysis
+    feeds_into: [financial_highlights, comparables]
+
+  debt_structure:
+    description: "Extracts and formats company debt schedule into BTG template"
+    tools: [extract_table_from_pdf, format_btg_template, save_to_excel]
+    phase: analysis
+    feeds_into: [debt_maturity_graph]
+
+  cap_table:
+    description: "Extracts shareholder structure into BTG template"
+    tools: [extract_table_from_pdf, format_btg_template]
+    phase: analysis
+    feeds_into: []
+
+  company_overview:
+    description: "Researches and writes company overview prose"
+    tools: [web_search, read_file]
+    phase: analysis
+    feeds_into: []
+
+  financial_highlights:
+    description: "Builds financial highlights summary table with commentary"
+    tools: [read_file, format_btg_template]
+    depends_on: [financial_extraction]
+    phase: analysis
+    feeds_into: []
+
+  comparables:
+    description: "Builds peer comparison table from portfolio data"
+    tools: [read_file, format_btg_template]
+    depends_on: [financial_extraction]
+    phase: memo
+    feeds_into: []
+
+  covenant_review:
+    description: "Reviews and extracts covenant terms from deal documents"
+    tools: [read_file, extract_table_from_pdf]
+    phase: memo
+    feeds_into: []
