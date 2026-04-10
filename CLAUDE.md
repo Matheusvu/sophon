@@ -147,3 +147,70 @@ Detailed sub-problems for each phase: `docs/BUILD_ORDER.md`
 | 6 | Remaining agents | All agents >70% |
 | 7 | Assembly into deliverables | Produces discussion memo |
 | 8 | Hardening + deployment | FastAPI + PostgreSQL |
+
+---
+
+## Git Workflow
+
+### Branch per phase
+
+```bash
+main              # always working, always tested — merge only when gate passes
+phase/0-tools     # Phase 0 work
+phase/1-agent     # Phase 1 work
+phase/2-critic    # Phase 2 work
+# etc.
+```
+
+Create a branch at the start of each phase:
+```bash
+git checkout -b phase/1-agent
+```
+
+Merge to `main` only when the phase gate passes (tests green, eval threshold met):
+```bash
+git checkout main
+git merge phase/1-agent --no-ff -m "merge(phase-1): ..."
+```
+
+### Commit message format
+
+```
+type(scope): short description
+
+Body: what changed and why. Reference the phase sub-problem (e.g., Phase 1C).
+Gate result if merging to main (e.g., "15/15 tests passing").
+```
+
+**Types:**
+- `feat` — new working code (tool, agent, graph node)
+- `test` — tests or fixtures
+- `fix` — bug fix
+- `chore` — config, deps, .gitignore
+- `docs` — CLAUDE.md, BUILD_ORDER.md, prompts
+- `merge` — phase merge commit into main
+
+**One commit per working unit.** Not one commit per file. Not one commit for the whole phase.
+Each commit should be: "this thing works and is tested in isolation."
+
+### What to commit / not commit
+
+```
+COMMIT:   all .py files, prompts/*.txt, *.yaml, *.json fixtures, tests/
+COMMIT:   CLAUDE.md, AGENTS.md, docs/, requirements.txt, pyproject.toml
+
+NEVER:    .env, API keys, eval/datasets/*.pdf (client data — confidential)
+NEVER:    eval/results/ (generated CSVs — in .gitignore)
+NEVER:    __pycache__, .DS_Store, .venv
+```
+
+### How to orient yourself in a new session (agent or human)
+
+```bash
+git log --oneline          # see what was done and in what phase
+git status                 # check for uncommitted work
+pytest tests/ -v           # confirm current state is working
+cat docs/BUILD_ORDER.md    # find the next sub-problem
+```
+
+That is the full handoff protocol. No extra documentation needed.
