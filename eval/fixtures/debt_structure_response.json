@@ -1,0 +1,53 @@
+{
+  "debt_schedule": [
+    {
+      "bank": "Itaú BBA",
+      "outstanding_amount": 25000,
+      "interest_rate": "CDI + 2.50%",
+      "maturity_date": "06/2025",
+      "product_type": "CCB",
+      "collateral": "Recebíveis",
+      "amortization": "Bullet"
+    },
+    {
+      "bank": "Bradesco BBI",
+      "outstanding_amount": 15000,
+      "interest_rate": "CDI + 3.00%",
+      "maturity_date": "09/2025",
+      "product_type": "NCE",
+      "collateral": null,
+      "amortization": "Mensal"
+    },
+    {
+      "bank": "Santander",
+      "outstanding_amount": 30000,
+      "interest_rate": "IPCA + 6.50%",
+      "maturity_date": "12/2026",
+      "product_type": "Debenture",
+      "collateral": "Alienação Fiduciária",
+      "amortization": "Semestral"
+    },
+    {
+      "bank": "BTG Pactual",
+      "outstanding_amount": 20000,
+      "interest_rate": "CDI + 4.00%",
+      "maturity_date": "03/2027",
+      "product_type": "FIDC",
+      "collateral": "Recebíveis",
+      "amortization": "Trimestral"
+    },
+    {
+      "bank": "Banco do Brasil",
+      "outstanding_amount": 10000,
+      "interest_rate": "15.50% a.a.",
+      "maturity_date": "06/2027",
+      "product_type": "Capital de Giro",
+      "collateral": null,
+      "amortization": "Mensal"
+    }
+  ],
+  "total_outstanding": 100000,
+  "flags": [
+    "Saldo total (R$ 100.000 mil) confere com o relatório de endividamento anexo."
+  ]
+}
